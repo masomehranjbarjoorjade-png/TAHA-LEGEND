@@ -280,7 +280,22 @@ function finish(){document.getElementById('quizProgress').textContent=tr('comple
 function closeModal(){document.getElementById('modal').classList.remove('show')}
 // صفحه ورود ابتدا نمایش داده می‌شود؛ پس از ورود، اطلاعات حساب بارگذاری می‌شود.
 setLanguage(currentLang);
+let nameChallengeIndex=0,nameChallengeActive=false;
+const nameChallengeQuestions=[
+{q:"اگر x²−7x+12=0 باشد، حاصل‌ضرب ریشه‌ها چیست؟",a:["۷","۱۲","−۷","−۱۲"],c:1},
+{q:"جمله عمومی دنباله ۴، ۹، ۱۴، ۱۹، ... کدام است؟",a:["۵n−۱","۴n+۱","۵n+۱","۴n−۱"],c:0},
+{q:"اگر ۳/۵ یک عدد برابر ۲۷ باشد، خود عدد چند است؟",a:["۴۰","۴۲","۴۵","۵۰"],c:2},
+{q:"مجموع زاویه‌های داخلی یک ۱۲ضلعی چند درجه است؟",a:["۱۶۲۰","۱۸۰۰","۱۹۸۰","۲۱۶۰"],c:1},
+{q:"اگر ۲^a×۴^3=۲^11 باشد، a چند است؟",a:["۳","۴","۵","۶"],c:1}
+];
+function refreshNameTickets(){let e=document.getElementById('nameTicketCount');if(e)e.textContent=String(nameTickets||0)}
+function startNameChallenge(){if(!activeUser)return;nameChallengeIndex=0;nameChallengeActive=true;document.getElementById('nameChallengeModal').classList.add('show');renderNameChallenge()}
+function renderNameChallenge(){let q=nameChallengeQuestions[nameChallengeIndex];document.getElementById('nameChallengeTitle').textContent='سؤال '+(nameChallengeIndex+1)+' از ۵';document.getElementById('nameChallengeQuestion').textContent=q.q;document.getElementById('nameChallengeStatus').textContent='';let box=document.getElementById('nameChallengeOptions');box.innerHTML='';q.a.forEach((v,i)=>{let bt=document.createElement('button');bt.textContent=v;bt.onclick=()=>answerNameChallenge(i);box.append(bt)})}
+function answerNameChallenge(i){if(!nameChallengeActive)return;if(i!==nameChallengeQuestions[nameChallengeIndex].c){document.getElementById('nameChallengeStatus').textContent='پاسخ اشتباه بود؛ چالش از ابتدا شروع می‌شود.';nameChallengeIndex=0;setTimeout(()=>{if(nameChallengeActive)renderNameChallenge()},900);return}nameChallengeIndex++;if(nameChallengeIndex===5){nameTickets=(nameTickets||0)+1;save();refreshNameTickets();document.getElementById('nameChallengeQuestion').textContent='آفرین! هر پنج پاسخ درست بود و یک بلیط تغییر نام گرفتی.';document.getElementById('nameChallengeOptions').innerHTML='';document.getElementById('nameChallengeStatus').textContent='🎟️ یک بلیط به حسابت اضافه شد.';nameChallengeActive=false;return}renderNameChallenge()}
+function closeNameModal(){nameChallengeActive=false;document.getElementById('nameChallengeModal').classList.remove('show')}
+function useNameTicket(){if(!activeUser)return;if((nameTickets||0)<1){alert('برای تغییر نام، ابتدا باید چالش پنج‌سؤالی را کامل کنی.');return}let next=prompt('نام کاربری جدید را وارد کن:');if(next===null)return;next=next.trim().replace(/\s+/g,' ');if(!/^[A-Za-z0-9_ \u0600-\u06FF]{3,18}$/.test(next)){alert('نام کاربری باید ۳ تا ۱۸ نویسه باشد.');return}let db=accountStore();if(db[next]&&next!==activeUser){alert('این نام کاربری قبلاً استفاده شده است.');return}let old=activeUser,entry=db[old];if(!entry)return;delete db[old];db[next]=entry;activeUser=next;nameTickets--;entry.game=entry.game||{};entry.game.nameTickets=nameTickets;localStorage.setItem('tl_accounts',JSON.stringify(db));document.getElementById('playerName').textContent=next;save();refreshNameTickets();alert('نام کاربری تغییر کرد.')}
 </script>
+
 
 <style>
 .name-tools{position:fixed;bottom:18px;left:18px;z-index:8;display:flex;gap:8px;flex-wrap:wrap}
@@ -298,19 +313,4 @@ setLanguage(currentLang);
 <div class="name-status" id="nameChallengeStatus"></div><button onclick="closeNameModal()">بستن</button>
 </div></div>
 
-let nameChallengeIndex=0,nameChallengeActive=false;
-const nameChallengeQuestions=[
-{q:"اگر x²−7x+12=0 باشد، حاصل‌ضرب ریشه‌ها چیست؟",a:["۷","۱۲","−۷","−۱۲"],c:1},
-{q:"جمله عمومی دنباله ۴، ۹، ۱۴، ۱۹، ... کدام است؟",a:["۵n−۱","۴n+۱","۵n+۱","۴n−۱"],c:0},
-{q:"اگر ۳/۵ یک عدد برابر ۲۷ باشد، خود عدد چند است؟",a:["۴۰","۴۲","۴۵","۵۰"],c:2},
-{q:"مجموع زاویه‌های داخلی یک ۱۲ضلعی چند درجه است؟",a:["۱۶۲۰","۱۸۰۰","۱۹۸۰","۲۱۶۰"],c:1},
-{q:"اگر ۲^a×۴^3=۲^11 باشد، a چند است؟",a:["۳","۴","۵","۶"],c:1}
-];
-function refreshNameTickets(){let e=document.getElementById('nameTicketCount');if(e)e.textContent=String(nameTickets||0)}
-function startNameChallenge(){if(!activeUser)return;nameChallengeIndex=0;nameChallengeActive=true;document.getElementById('nameChallengeModal').classList.add('show');renderNameChallenge()}
-function renderNameChallenge(){let q=nameChallengeQuestions[nameChallengeIndex];document.getElementById('nameChallengeTitle').textContent='سؤال '+(nameChallengeIndex+1)+' از ۵';document.getElementById('nameChallengeQuestion').textContent=q.q;document.getElementById('nameChallengeStatus').textContent='';let box=document.getElementById('nameChallengeOptions');box.innerHTML='';q.a.forEach((v,i)=>{let bt=document.createElement('button');bt.textContent=v;bt.onclick=()=>answerNameChallenge(i);box.append(bt)})}
-function answerNameChallenge(i){if(!nameChallengeActive)return;if(i!==nameChallengeQuestions[nameChallengeIndex].c){document.getElementById('nameChallengeStatus').textContent='پاسخ اشتباه بود؛ چالش از ابتدا شروع می‌شود.';nameChallengeIndex=0;setTimeout(()=>{if(nameChallengeActive)renderNameChallenge()},900);return}nameChallengeIndex++;if(nameChallengeIndex===5){nameTickets=(nameTickets||0)+1;save();refreshNameTickets();document.getElementById('nameChallengeQuestion').textContent='آفرین! هر پنج پاسخ درست بود و یک بلیط تغییر نام گرفتی.';document.getElementById('nameChallengeOptions').innerHTML='';document.getElementById('nameChallengeStatus').textContent='🎟️ یک بلیط به حسابت اضافه شد.';nameChallengeActive=false;return}renderNameChallenge()}
-function closeNameModal(){nameChallengeActive=false;document.getElementById('nameChallengeModal').classList.remove('show')}
-function useNameTicket(){if(!activeUser)return;if((nameTickets||0)<1){alert('برای تغییر نام، ابتدا باید چالش پنج‌سؤالی را کامل کنی.');return}let next=prompt('نام کاربری جدید را وارد کن:');if(next===null)return;next=next.trim().replace(/\s+/g,' ');if(!/^[A-Za-z0-9_ \u0600-\u06FF]{3,18}$/.test(next)){alert('نام کاربری باید ۳ تا ۱۸ نویسه باشد.');return}let db=accountStore();if(db[next]&&next!==activeUser){alert('این نام کاربری قبلاً استفاده شده است.');return}let old=activeUser,entry=db[old];if(!entry)return;delete db[old];db[next]=entry;activeUser=next;nameTickets--;entry.game=entry.game||{};entry.game.nameTickets=nameTickets;localStorage.setItem('tl_accounts',JSON.stringify(db));document.getElementById('playerName').textContent=next;save();refreshNameTickets();alert('نام کاربری تغییر کرد.')}
-</body>
-</html>
+</body></html>
