@@ -134,6 +134,7 @@ html[dir="ltr"] .brand{direction:ltr}
    <button class="difficulty hard" onclick="startChapter('hard')"><b>🔴 سخت</b><small>چالش‌های چندمرحله‌ای</small></button>
   </div>
  </div>
+ <div id="storyIntro" style="display:none;text-align:center;padding:18px;margin:14px 0;border:1px solid #8b6cff;border-radius:18px;background:linear-gradient(135deg,rgba(92,65,160,.22),rgba(20,30,60,.4))"><div style="font-size:42px">🗺️ 🏰</div><h3 id="storyWelcome">به ماجراجویی این فصل خوش آمدی!</h3><p id="storyText" class="muted">برای عبور از قلمرو، مأموریت‌ها را کامل کن و به پرسش‌ها پاسخ بده.</p><button class="primary" onclick="beginChapterQuest()">🚀 شروع مأموریت</button></div>
  <div id="quizArea" style="display:none">
   <div class="muted" id="quizProgress">سؤال ۱ از ۳</div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="primary next" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
  </div>
@@ -298,9 +299,16 @@ function startChapter(level){
  activeQuizzes=level==='easy'?easyQuizzes:(level==='hard'?hardQuizzes:quizzes);
  qi=0;
  document.getElementById('difficultyPicker').style.display='none';
+ document.getElementById('quizArea').style.display='none';
+ const chapterName=chapterTranslations[currentLang]?.[current]?.[0]||chapters[current][1];
+ document.getElementById('storyWelcome').textContent=currentLang==='fa'?'به ماجراجویی فصل '+fa(current+1)+' ریاضی خوش آمدی!':'Welcome to the Math adventure — Chapter '+(current+1)+'!';
+ document.getElementById('storyText').textContent=currentLang==='fa'?'قلمرو «'+chapterName+'» پیش روی توست. سطح '+labels[level]+' را انتخاب کردی. مأموریت‌ها را پشت سر بگذار، به سؤال‌ها پاسخ بده و سکه و امتیاز جمع کن.':'Explore '+chapterName+', complete the missions and earn XP and coins.';
+ document.getElementById('storyIntro').style.display='block';
+ document.getElementById('modalTitle').textContent=chapterName+' • '+labels[level];
+}
+function beginChapterQuest(){
+ document.getElementById('storyIntro').style.display='none';
  document.getElementById('quizArea').style.display='block';
- const labels={easy:tr('easy'),medium:tr('medium'),hard:tr('hard')};
- document.getElementById('modalTitle').textContent=(currentLang==='fa'?'سطح ':'Level: ')+labels[level]+' • '+(chapterTranslations[currentLang]?.[current]?.[0]||chapters[current][1]);
  showQuestion();
 }
 function showQuestion(){let list=activeQuizzes[current];if(qi>=list.length){finish();return}let q=list[qi];answered=false;document.getElementById('quizProgress').textContent=tr('question')+' '+fa(qi+1)+' '+tr('of')+' '+fa(list.length);document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="choose(${i})">${fa(i+1)}. ${a}</button>`).join('')}
