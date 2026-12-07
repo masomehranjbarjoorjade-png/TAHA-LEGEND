@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAHA LEGEND SCHOOL</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a31;--panel2:#172443;--line:#29385d;--txt:#f4f7ff;--muted:#a9b7d4;--blue:#48c6ff;--violet:#9b7bff;--gold:#ffd36b;--green:#57e0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1d2b58 0,transparent 34%),radial-gradient(circle at 90% 15%,#29205b 0,transparent 30%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #ffffff16;background:#080d1bcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.logo{font-size:21px;font-weight:900;letter-spacing:.5px}.logo b{color:var(--blue)}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(120deg,var(--blue),var(--violet));color:#081224;font-weight:800;cursor:pointer}button.secondary{background:#202d4d;color:var(--txt);border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
+main{width:min(1180px,92vw);margin:30px auto 70px}.hero{padding:34px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,#172748e8,#191b3ce8);box-shadow:0 20px 70px #0005}.eyebrow{color:var(--green);font-weight:bold}.hero h1{font-size:clamp(28px,5vw,48px);margin:12px 0}.hero p,.muted{color:var(--muted);line-height:1.9}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat,.card,.panel{background:#101a31;border:1px solid var(--line);border-radius:18px;padding:18px}.stat strong{display:block;color:var(--gold);font-size:23px;margin-top:8px}
+.section{margin-top:30px}.section h2{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:13px}.card{cursor:pointer;transition:.2s;text-align:right;color:var(--txt);width:100%}.card:hover{transform:translateY(-3px);border-color:var(--blue);background:#172748}.card .emoji{font-size:29px}.card h3{margin:12px 0 5px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.card.active{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+select,input{background:#0b1428;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:170px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.lesson{border:1px solid var(--line);padding:16px;border-radius:14px;background:#0c162b;margin:10px 0}.lesson h3{margin:0 0 8px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--green);font-size:12px;margin:3px}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #ffffff12}.notice{padding:13px 15px;border-radius:12px;background:#332a163b;border:1px solid #8a743e;color:#ffe4a3;line-height:1.8}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding:22px}.stats{grid-template-columns:1fr}.row select{width:100%}}
+</style></head>
+<body>
+<header><div class="logo">⚡ TAHA <b>LEGEND</b> SCHOOL</div><div class="top"><span id="who" class="muted">مهمان</span><button class="secondary" onclick="resetView()">صفحه اصلی</button><select id="lang" onchange="changeLang()"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option></select></div></header>
+<main>
+<section class="hero"><div class="eyebrow">LEARN • PLAY • LEVEL UP</div><h1>مدرسه‌ای برای تمام مسیر یادگیری تو</h1><p>از پایه اول ابتدایی تا دوازدهم؛ کتاب درسی، کمک‌آموزشی، تمرین و آزمون در یک ماجراجویی آموزشی.</p><div class="stats"><div class="stat">پایه‌های تحصیلی<strong>۱ تا ۱۲</strong></div><div class="stat">رشته‌های دبیرستان<strong>۴ مسیر</strong></div><div class="stat">امتیاز آموزشی<strong id="xp">۰ XP</strong></div></div></section>
+<section class="section"><h2>🎓 پایه تحصیلی را انتخاب کن</h2><p class="muted">ابتدایی، متوسطه اول یا متوسطه دوم</p><div class="grid" id="grades"></div></section>
+<section class="section hidden" id="trackSection"><h2>🧭 مسیر تحصیلی</h2><p class="muted">برای پایه‌های دهم تا دوازدهم رشته را انتخاب کن.</p><div class="grid" id="tracks"></div></section>
+<section class="section hidden" id="subjectSection"><h2>📚 درس‌ها</h2><div class="grid" id="subjects"></div></section>
+<section class="section hidden" id="contentSection"><h2 id="contentTitle">درس و تمرین</h2><div class="row"><span class="pill">📖 کتاب درسی</span><span class="pill">🧠 کمک‌آموزشی</span><span class="pill">📝 آزمون</span></div><div id="lessons"></div></section>
+<section class="section"><div class="notice">نسخه آغازین سایت است. ساختار پایه‌ها و رشته‌ها آماده است؛ درسنامه‌ها و سؤال‌های کامل هر کتاب باید به‌تدریج بر اساس نسخه و سال تحصیلی کتاب‌ها تکمیل و بازبینی شوند. فعلاً از محتوای نمونه استفاده می‌شود.</div></section>
+</main><footer>TAHA LEGEND SCHOOL • یادگیری با ماجراجویی</footer>
+<script>
+const gradeNames=['اول ابتدایی','دوم ابتدایی','سوم ابتدایی','چهارم ابتدایی','پنجم ابتدایی','ششم ابتدایی','هفتم','هشتم','نهم','دهم','یازدهم','دوازدهم'];
+const primary=['فارسی','ریاضی','علوم تجربی','مطالعات اجتماعی','هدیه‌های آسمان','قرآن'];
+const lower=['ریاضی','علوم تجربی','فارسی','نگارش','عربی','زبان انگلیسی','مطالعات اجتماعی','پیام‌های آسمان','کار و فناوری'];
+const upper=['فارسی','عربی','دین و زندگی','زبان انگلیسی','سلامت و بهداشت','هویت اجتماعی'];
+const tracks=[['ریاضی و فیزیک','📐'],['علوم تجربی','🧬'],['علوم انسانی','📚'],['فنی‌وحرفه‌ای','🛠️']];
+let grade=0,track='',subject='',xp=0,lang='fa';
+const $=id=>document.getElementById(id);
+function makeCard(icon,title,desc,fn){let b=document.createElement('button');b.className='card';b.innerHTML='<div class="emoji">'+icon+'</div><h3>'+title+'</h3><p>'+desc+'</p>';b.onclick=fn;return b}
+function init(){gradeNames.forEach((g,i)=>$('grades').append(makeCard(i<6?'🎒':i<9?'🧭':'🎓','پایه '+g,i<6?'دوره ابتدایی':i<9?'متوسطه اول':'متوسطه دوم',()=>chooseGrade(i))))}
+function chooseGrade(i){grade=i;track='';subject='';$('trackSection').classList.toggle('hidden',i<9);$('subjectSection').classList.remove('hidden');$('contentSection').classList.add('hidden');$('tracks').innerHTML='';if(i>=9)tracks.forEach(([n,e])=>$('tracks').append(makeCard(e,n,'انتخاب رشته',()=>chooseTrack(n))));else renderSubjects();$('trackSection').scrollIntoView({behavior:'smooth',block:'start'})}
+function chooseTrack(t){track=t;renderSubjects()}
+function renderSubjects(){let list=grade<6?primary:grade<9?lower:upper;if(grade>=9){if(track==='ریاضی و فیزیک')list=[...upper,'ریاضی','هندسه','فیزیک','شیمی','آمار و احتمال'];if(track==='علوم تجربی')list=[...upper,'زیست‌شناسی','شیمی','فیزیک','ریاضی'];if(track==='علوم انسانی')list=[...upper,'علوم و فنون ادبی','جامعه‌شناسی','تاریخ','جغرافیا','فلسفه و منطق','اقتصاد'];if(track==='فنی‌وحرفه‌ای')list=[...upper,'دانش فنی','کارگاه تخصصی','نقشه‌کشی','الزامات محیط کار']}
+$('subjects').innerHTML='';list.forEach((s,i)=>$('subjects').append(makeCard(['📘','🔢','🔬','🌍','✏️','🧪'][i%6],s,'پایه '+gradeNames[grade]+(track?' • '+track:''),()=>chooseSubject(s))));$('subjectSection').scrollIntoView({behavior:'smooth',block:'start'})}
+function chooseSubject(s){subject=s;$('contentTitle').textContent=subject+' • پایه '+gradeNames[grade];$('lessons').innerHTML='<div class="lesson"><h3>📖 بخش کتاب درسی</h3><p class="muted">درس‌ها و فصل‌های رسمی این کتاب در این قسمت قرار می‌گیرند.</p><span class="pill">درسنامه</span><span class="pill">واژگان و تعریف‌ها</span></div><div class="lesson"><h3>🧠 بخش کمک‌آموزشی</h3><p class="muted">نکته‌های تکمیلی، مثال حل‌شده، تمرین بیشتر و جمع‌بندی.</p><span class="pill">نکته</span><span class="pill">مثال</span><span class="pill">تمرین</span></div><div class="lesson"><h3>📝 آزمون آزمایشی</h3><p class="muted">سطح آزمون را انتخاب کن و به سؤال نمونه پاسخ بده.</p><div class="row"><button onclick="quiz('آسان')">آسان</button><button onclick="quiz('متوسط')">متوسط</button><button onclick="quiz('سخت')">سخت</button></div><p id="quizbox"></p></div>';$('contentSection').classList.remove('hidden');$('contentSection').scrollIntoView({behavior:'smooth'})}
+function quiz(level){$('quizbox').innerHTML='سطح '+level+' انتخاب شد. بانک سؤال‌های این درس در مرحله تکمیل محتوا اضافه می‌شود.';xp+=5;$('xp').textContent=xp.toLocaleString('fa-IR')+' XP'}
+function resetView(){window.scrollTo({top:0,behavior:'smooth'})}
+function changeLang(){lang=$('lang').value;document.documentElement.dir=lang==='ar'?'rtl':lang==='fa'?'rtl':'ltr';document.documentElement.lang=lang}
+init();
+</script></body></html>
