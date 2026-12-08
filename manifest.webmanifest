@@ -5,8 +5,8 @@
   "description": "سامانهٔ ماجراجویی و آموزش ریاضی TAHA LEGEND",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "https://masomehranjbarjojade-png.github.io/TAHA-LEGEND/",
-  "scope": "https://masomehranjbarjojade-png.github.io/TAHA-LEGEND/",
+  "start_url": "https://masomehranjbarjoorjade-png.github.io/TAHA-LEGEND/",
+  "scope": "https://masomehranjbarjoorjade-png.github.io/TAHA-LEGEND/",
   "display": "standalone",
   "display_override": [
     "standalone",
