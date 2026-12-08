@@ -1,12 +1,12 @@
 {
-  "id": "./",
-  "name": "TAHA LEGEND — MATH",
-  "short_name": "Taha Math",
-  "description": "سامانهٔ آموزش، تمرین و حل مسئله‌های ریاضی",
+  "id": "https://masomehranjbarjoorjade-png.github.io/TAHA-LEGEND/",
+  "name": "TAHA LEGEND",
+  "short_name": "TAHA LEGEND",
+  "description": "سامانهٔ ماجراجویی و آموزش ریاضی TAHA LEGEND",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "https://masomehranjbarjojade-png.github.io/TAHA-LEGEND/",
+  "scope": "https://masomehranjbarjojade-png.github.io/TAHA-LEGEND/",
   "display": "standalone",
   "display_override": [
     "standalone",
