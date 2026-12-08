@@ -465,5 +465,14 @@ function useNameTicket(){if(!activeUser)return;if((nameTickets||0)<1){alert('ب�
  window.savePlayerProfile=function(){const c=current();if(!c){$("profileSaveMessage").textContent="حساب پیدا نشد؛ دوباره وارد شو.";return}const avatar=photoData||(c.p.avatar&&c.p.avatar.startsWith("data:image/")?c.p.avatar:"");if(!avatar){$("profileSaveMessage").textContent="ابتدا یک عکس از گالری انتخاب کن.";return}c.bucket.profileData={...(c.bucket.profileData||{}),avatar};c.db[c.u][site==="g7"?"game":"state"]=c.bucket;try{localStorage.setItem(dbKey,JSON.stringify(c.db));paint();$("profileSaveMessage").textContent="عکس پروفایل ذخیره شد.";setTimeout(closePlayerProfileEditor,500)}catch(err){$("profileSaveMessage").textContent="فضای ذخیره‌سازی کافی نیست؛ عکس کوچک‌تری انتخاب کن."}};
  paint();window.addEventListener("storage",paint);window.addEventListener("player-account-changed",paint);
 })();
-</script></bo<script id="pwa-install-setup">(function(){if(!("serviceWorker" in navigator))return;window.addEventListener("load",function(){navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(function(e){console.warn("PWA offline support:",e);});});})();</script>
-dy></html>
+</script><script id="pwa-install-setup">
+(function(){
+ if(!("serviceWorker" in navigator))return;
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
+   .catch(function(error){console.warn("PWA offline support:",error);});
+ });
+})();
+</script>
+<script src="./install.js"></script>
+</body></html>
